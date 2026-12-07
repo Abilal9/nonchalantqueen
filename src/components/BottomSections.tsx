@@ -141,23 +141,17 @@ const icons: Record<SectionId, () => ReactElement> = {
   music: MusicIcon,
 }
 
-type BottomSectionsProps = {
-  onSectionChange?: (open: boolean) => void
-}
-
-export default function BottomSections({ onSectionChange }: BottomSectionsProps) {
+export default function BottomSections() {
   const [activeSection, setActiveSection] = useState<PanelId | null>(null)
   const [selectedLetter, setSelectedLetter] = useState<Letter | null>(null)
 
   const openSection = (id: PanelId) => {
     setActiveSection(id)
-    onSectionChange?.(true)
   }
 
   const closeSection = () => {
     setActiveSection(null)
     setSelectedLetter(null)
-    onSectionChange?.(false)
   }
 
   const closeLetter = () => setSelectedLetter(null)
@@ -168,12 +162,11 @@ export default function BottomSections({ onSectionChange }: BottomSectionsProps)
       if (selectedLetter) setSelectedLetter(null)
       else if (activeSection) {
         setActiveSection(null)
-        onSectionChange?.(false)
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [activeSection, selectedLetter, onSectionChange])
+  }, [activeSection, selectedLetter])
 
   return (
     <>

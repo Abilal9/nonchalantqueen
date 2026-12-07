@@ -87,10 +87,11 @@ function buildPlantedFlowers(): PlantedFlower[] {
   const flowers: PlantedFlower[] = []
   let id = 0
 
+  // Skip the lowest band so the walking cats keep a clear floor strip.
+  // Keep mid/back blooms higher on the hill as true background flowers.
   const bands = [
-    { cols: 22, rows: 4, bottomMin: 1, bottomMax: 26, sizeMin: 26, sizeMax: 42, opacity: 0.92 },
-    { cols: 28, rows: 5, bottomMin: 24, bottomMax: 48, sizeMin: 14, sizeMax: 26, opacity: 0.78 },
-    { cols: 42, rows: 9, bottomMin: 46, bottomMax: 72, sizeMin: 5, sizeMax: 13, opacity: 0.62 },
+    { cols: 28, rows: 5, bottomMin: 40, bottomMax: 56, sizeMin: 12, sizeMax: 22, opacity: 0.74 },
+    { cols: 42, rows: 9, bottomMin: 52, bottomMax: 72, sizeMin: 5, sizeMax: 13, opacity: 0.62 },
   ] as const
 
   bands.forEach((band, bandIndex) => {

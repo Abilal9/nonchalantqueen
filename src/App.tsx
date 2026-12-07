@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import FloatingBackground from './components/FloatingBackground'
 import CuteCursor from './components/CuteCursor'
 import MoonPhaseCycle from './components/MoonPhaseCycle'
-import MoonCats from './components/MoonCats'
+import PixelCats from './components/PixelCats'
 import BottomSections from './components/BottomSections'
 import OfficialDate from './components/OfficialDate'
 import PasswordGate, { PASSWORD_UNLOCK_MS } from './components/PasswordGate'
@@ -13,7 +13,6 @@ type SitePhase = 'locked' | 'unlocking' | 'unlocked'
 
 function App() {
   const [phase, setPhase] = useState<SitePhase>('locked')
-  const [sectionOpen, setSectionOpen] = useState(false)
 
   useEffect(() => {
     applySiteMeta(phase === 'unlocked')
@@ -42,8 +41,8 @@ function App() {
       >
         {phase === 'unlocked' && <CuteCursor />}
         <MoonPhaseCycle />
-        <MoonCats hidden={sectionOpen} />
         <FloatingBackground />
+        {phase === 'unlocked' && <PixelCats active />}
         <OfficialDate />
 
         <main className="page">
@@ -72,7 +71,7 @@ function App() {
               </div>
             </div>
 
-            <BottomSections onSectionChange={setSectionOpen} />
+            <BottomSections />
           </div>
         </main>
       </div>
